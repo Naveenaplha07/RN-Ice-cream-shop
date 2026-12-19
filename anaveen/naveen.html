@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RN Ice Cream</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { background-color: #FFF3E0; font-family: 'Poppins', Arial; color: #4E342E; margin: 0; }
+    header { background-color: #5D4037; text-align: center; padding: 15px; }
+    header h1 { color: #FFB6C8; font-family: 'Pacifico', Arial; font-size: 38px; margin: 0; }
+    header p { color: white; margin: 5px; }
+    h2 { color: #C2185B; font-size: 26px; text-align: center; }
+    table { width: 90%; margin: 20px auto; background-color: white; border-collapse: collapse; box-shadow: 0px 3px 8px gray; }
+    th { background-color: #E91E63; color: white; font-size: 17px; }
+    th, td { border: 1px solid #FFB6C8; padding: 10px; text-align: center; }
+    img { width: 70px; height: 70px; object-fit: contain; }
+    button { background-color: #E91E63; color: white; border: none; border-radius: 8px; padding: 10px 18px; font-size: 16px; cursor: pointer; }
+    button:hover { background-color: #C2185B; }
+    .back { background-color: #8D6E63; }
+    .small { padding: 5px 12px; font-size: 18px; }
+    .qty { font-size: 18px; margin: 0px 10px; }
+    .buttons { text-align: center; margin-bottom: 25px; }
+    .page { display: none; }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>RN Ice Cream</h1>
+    <p>Taste the happiness</p>
+  </header>
+
+  <!-- Page 1 : Flavours -->
+  <div id="home" class="page" style="display:block">
+    <h2>Our Flavours</h2>
+    <table>
+      <tr><th>Flavour</th><th>Image</th><th>Varieties</th><th>Buy</th></tr>
+      <tr>
+        <td>Vanilla</td>
+        <td><img src="https://static.vecteezy.com/system/resources/previews/054/709/028/large_2x/close-up-ice-cream-scoop-delicious-vanilla-flavor-ice-cream-isolated-on-white-background-photo.jpg"></td>
+        <td>7 varieties</td>
+        <td><button onclick="showPage('van')">Buy</button></td>
+      </tr>
+      <tr>
+        <td>Chocolate</td>
+        <td><img src="https://t3.ftcdn.net/jpg/08/80/90/44/360_F_880904451_0LQo8lKvTFcJKHUo2yNfeE06y4AdxhjI.jpg"></td>
+        <td>7 varieties</td>
+        <td><button onclick="showPage('cho')">Buy</button></td>
+      </tr>
+      <tr>
+        <td>Strawberry</td>
+        <td><img src="https://static.vecteezy.com/system/resources/previews/046/100/597/large_2x/a-scoop-of-strawberry-ice-cream-isolated-on-a-white-background-photo.jpg"></td>
+        <td>7 varieties</td>
+        <td><button onclick="showPage('str')">Buy</button></td>
+      </tr>
+      <tr>
+        <td>Mango</td>
+        <td><img src="https://as1.ftcdn.net/jpg/02/37/45/58/1000_F_237455825_8yzON12OI0F4VHmqsdCwxdytSsT0MnyL.jpg"></td>
+        <td>7 varieties</td>
+        <td><button onclick="showPage('man')">Buy</button></td>
+      </tr>
+    </table>
+    <div class="buttons">
+      <button onclick="showBill()">View Bill</button>
+    </div>
+  </div>
+
+  <!-- Vanilla page -->
+  <div id="van" class="page">
+    <h2>Vanilla Ice Cream</h2>
+    <table>
+      <tr><th>Variety</th><th>Price (Rs.)</th><th>Quantity</th></tr>
+      <tr><td>Vanilla Cone</td><td>40</td><td><button class="small" onclick="minus('van1',40)">-</button><span class="qty" id="q_van1">0</span><button class="small" onclick="plus('van1',40)">+</button></td></tr>
+      <tr><td>Vanilla Cup</td><td>50</td><td><button class="small" onclick="minus('van2',50)">-</button><span class="qty" id="q_van2">0</span><button class="small" onclick="plus('van2',50)">+</button></td></tr>
+      <tr><td>Vanilla Sundae</td><td>80</td><td><button class="small" onclick="minus('van3',80)">-</button><span class="qty" id="q_van3">0</span><button class="small" onclick="plus('van3',80)">+</button></td></tr>
+      <tr><td>Vanilla Milkshake</td><td>90</td><td><button class="small" onclick="minus('van4',90)">-</button><span class="qty" id="q_van4">0</span><button class="small" onclick="plus('van4',90)">+</button></td></tr>
+      <tr><td>Vanilla Sandwich</td><td>70</td><td><button class="small" onclick="minus('van5',70)">-</button><span class="qty" id="q_van5">0</span><button class="small" onclick="plus('van5',70)">+</button></td></tr>
+      <tr><td>Vanilla Stick</td><td>30</td><td><button class="small" onclick="minus('van6',30)">-</button><span class="qty" id="q_van6">0</span><button class="small" onclick="plus('van6',30)">+</button></td></tr>
+      <tr><td>Vanilla Family Pack</td><td>150</td><td><button class="small" onclick="minus('van7',150)">-</button><span class="qty" id="q_van7">0</span><button class="small" onclick="plus('van7',150)">+</button></td></tr>
+    </table>
+    <div class="buttons">
+      <button class="back" onclick="showPage('home')">Back</button>
+      <button onclick="showBill()">View Bill</button>
+    </div>
+  </div>
+
+  <!-- Chocolate page -->
+  <div id="cho" class="page">
+    <h2>Chocolate Ice Cream</h2>
+    <table>
+      <tr><th>Variety</th><th>Price (Rs.)</th><th>Quantity</th></tr>
+      <tr><td>Chocolate Cone</td><td>50</td><td><button class="small" onclick="minus('cho1',50)">-</button><span class="qty" id="q_cho1">0</span><button class="small" onclick="plus('cho1',50)">+</button></td></tr>
+      <tr><td>Chocolate Cup</td><td>60</td><td><button class="small" onclick="minus('cho2',60)">-</button><span class="qty" id="q_cho2">0</span><button class="small" onclick="plus('cho2',60)">+</button></td></tr>
+      <tr><td>Chocolate Sundae</td><td>100</td><td><button class="small" onclick="minus('cho3',100)">-</button><span class="qty" id="q_cho3">0</span><button class="small" onclick="plus('cho3',100)">+</button></td></tr>
+      <tr><td>Chocolate Milkshake</td><td>100</td><td><button class="small" onclick="minus('cho4',100)">-</button><span class="qty" id="q_cho4">0</span><button class="small" onclick="plus('cho4',100)">+</button></td></tr>
+      <tr><td>Chocolate Sandwich</td><td>80</td><td><button class="small" onclick="minus('cho5',80)">-</button><span class="qty" id="q_cho5">0</span><button class="small" onclick="plus('cho5',80)">+</button></td></tr>
+      <tr><td>Chocolate Stick</td><td>40</td><td><button class="small" onclick="minus('cho6',40)">-</button><span class="qty" id="q_cho6">0</span><button class="small" onclick="plus('cho6',40)">+</button></td></tr>
+      <tr><td>Chocolate Family Pack</td><td>180</td><td><button class="small" onclick="minus('cho7',180)">-</button><span class="qty" id="q_cho7">0</span><button class="small" onclick="plus('cho7',180)">+</button></td></tr>
+    </table>
+    <div class="buttons">
+      <button class="back" onclick="showPage('home')">Back</button>
+      <button onclick="showBill()">View Bill</button>
+    </div>
+  </div>
+
+  <!-- Strawberry page -->
+  <div id="str" class="page">
+    <h2>Strawberry Ice Cream</h2>
+    <table>
+      <tr><th>Variety</th><th>Price (Rs.)</th><th>Quantity</th></tr>
+      <tr><td>Strawberry Cone</td><td>50</td><td><button class="small" onclick="minus('str1',50)">-</button><span class="qty" id="q_str1">0</span><button class="small" onclick="plus('str1',50)">+</button></td></tr>
+      <tr><td>Strawberry Cup</td><td>60</td><td><button class="small" onclick="minus('str2',60)">-</button><span class="qty" id="q_str2">0</span><button class="small" onclick="plus('str2',60)">+</button></td></tr>
+      <tr><td>Strawberry Sundae</td><td>100</td><td><button class="small" onclick="minus('str3',100)">-</button><span class="qty" id="q_str3">0</span><button class="small" onclick="plus('str3',100)">+</button></td></tr>
+      <tr><td>Strawberry Milkshake</td><td>100</td><td><button class="small" onclick="minus('str4',100)">-</button><span class="qty" id="q_str4">0</span><button class="small" onclick="plus('str4',100)">+</button></td></tr>
+      <tr><td>Strawberry Sandwich</td><td>80</td><td><button class="small" onclick="minus('str5',80)">-</button><span class="qty" id="q_str5">0</span><button class="small" onclick="plus('str5',80)">+</button></td></tr>
+      <tr><td>Strawberry Stick</td><td>40</td><td><button class="small" onclick="minus('str6',40)">-</button><span class="qty" id="q_str6">0</span><button class="small" onclick="plus('str6',40)">+</button></td></tr>
+      <tr><td>Strawberry Family Pack</td><td>180</td><td><button class="small" onclick="minus('str7',180)">-</button><span class="qty" id="q_str7">0</span><button class="small" onclick="plus('str7',180)">+</button></td></tr>
+    </table>
+    <div class="buttons">
+      <button class="back" onclick="showPage('home')">Back</button>
+      <button onclick="showBill()">View Bill</button>
+    </div>
+  </div>
+
+  <!-- Mango page -->
+  <div id="man" class="page">
+    <h2>Mango Ice Cream</h2>
+    <table>
+      <tr><th>Variety</th><th>Price (Rs.)</th><th>Quantity</th></tr>
+      <tr><td>Mango Cone</td><td>40</td><td><button class="small" onclick="minus('man1',40)">-</button><span class="qty" id="q_man1">0</span><button class="small" onclick="plus('man1',40)">+</button></td></tr>
+      <tr><td>Mango Cup</td><td>50</td><td><button class="small" onclick="minus('man2',50)">-</button><span class="qty" id="q_man2">0</span><button class="small" onclick="plus('man2',50)">+</button></td></tr>
+      <tr><td>Mango Sundae</td><td>90</td><td><button class="small" onclick="minus('man3',90)">-</button><span class="qty" id="q_man3">0</span><button class="small" onclick="plus('man3',90)">+</button></td></tr>
+      <tr><td>Mango Milkshake</td><td>90</td><td><button class="small" onclick="minus('man4',90)">-</button><span class="qty" id="q_man4">0</span><button class="small" onclick="plus('man4',90)">+</button></td></tr>
+      <tr><td>Mango Sandwich</td><td>70</td><td><button class="small" onclick="minus('man5',70)">-</button><span class="qty" id="q_man5">0</span><button class="small" onclick="plus('man5',70)">+</button></td></tr>
+      <tr><td>Mango Stick</td><td>30</td><td><button class="small" onclick="minus('man6',30)">-</button><span class="qty" id="q_man6">0</span><button class="small" onclick="plus('man6',30)">+</button></td></tr>
+      <tr><td>Mango Family Pack</td><td>150</td><td><button class="small" onclick="minus('man7',150)">-</button><span class="qty" id="q_man7">0</span><button class="small" onclick="plus('man7',150)">+</button></td></tr>
+    </table>
+    <div class="buttons">
+      <button class="back" onclick="showPage('home')">Back</button>
+      <button onclick="showBill()">View Bill</button>
+    </div>
+  </div>
+
+  <!-- Bill page : all flavours in one bill -->
+  <div id="bill" class="page">
+    <h2>Your Bill</h2>
+    <table>
+      <tr><th>Item</th><th>Price (Rs.)</th><th>Quantity</th><th>Amount (Rs.)</th></tr>
+      <tr id="b_van1" style="display:none"><td>Vanilla Cone</td><td>40</td><td id="bq_van1">0</td><td id="ba_van1">0</td></tr>
+      <tr id="b_van2" style="display:none"><td>Vanilla Cup</td><td>50</td><td id="bq_van2">0</td><td id="ba_van2">0</td></tr>
+      <tr id="b_van3" style="display:none"><td>Vanilla Sundae</td><td>80</td><td id="bq_van3">0</td><td id="ba_van3">0</td></tr>
+      <tr id="b_van4" style="display:none"><td>Vanilla Milkshake</td><td>90</td><td id="bq_van4">0</td><td id="ba_van4">0</td></tr>
+      <tr id="b_van5" style="display:none"><td>Vanilla Sandwich</td><td>70</td><td id="bq_van5">0</td><td id="ba_van5">0</td></tr>
+      <tr id="b_van6" style="display:none"><td>Vanilla Stick</td><td>30</td><td id="bq_van6">0</td><td id="ba_van6">0</td></tr>
+      <tr id="b_van7" style="display:none"><td>Vanilla Family Pack</td><td>150</td><td id="bq_van7">0</td><td id="ba_van7">0</td></tr>
+      <tr id="b_cho1" style="display:none"><td>Chocolate Cone</td><td>50</td><td id="bq_cho1">0</td><td id="ba_cho1">0</td></tr>
+      <tr id="b_cho2" style="display:none"><td>Chocolate Cup</td><td>60</td><td id="bq_cho2">0</td><td id="ba_cho2">0</td></tr>
+      <tr id="b_cho3" style="display:none"><td>Chocolate Sundae</td><td>100</td><td id="bq_cho3">0</td><td id="ba_cho3">0</td></tr>
+      <tr id="b_cho4" style="display:none"><td>Chocolate Milkshake</td><td>100</td><td id="bq_cho4">0</td><td id="ba_cho4">0</td></tr>
+      <tr id="b_cho5" style="display:none"><td>Chocolate Sandwich</td><td>80</td><td id="bq_cho5">0</td><td id="ba_cho5">0</td></tr>
+      <tr id="b_cho6" style="display:none"><td>Chocolate Stick</td><td>40</td><td id="bq_cho6">0</td><td id="ba_cho6">0</td></tr>
+      <tr id="b_cho7" style="display:none"><td>Chocolate Family Pack</td><td>180</td><td id="bq_cho7">0</td><td id="ba_cho7">0</td></tr>
+      <tr id="b_str1" style="display:none"><td>Strawberry Cone</td><td>50</td><td id="bq_str1">0</td><td id="ba_str1">0</td></tr>
+      <tr id="b_str2" style="display:none"><td>Strawberry Cup</td><td>60</td><td id="bq_str2">0</td><td id="ba_str2">0</td></tr>
+      <tr id="b_str3" style="display:none"><td>Strawberry Sundae</td><td>100</td><td id="bq_str3">0</td><td id="ba_str3">0</td></tr>
+      <tr id="b_str4" style="display:none"><td>Strawberry Milkshake</td><td>100</td><td id="bq_str4">0</td><td id="ba_str4">0</td></tr>
+      <tr id="b_str5" style="display:none"><td>Strawberry Sandwich</td><td>80</td><td id="bq_str5">0</td><td id="ba_str5">0</td></tr>
+      <tr id="b_str6" style="display:none"><td>Strawberry Stick</td><td>40</td><td id="bq_str6">0</td><td id="ba_str6">0</td></tr>
+      <tr id="b_str7" style="display:none"><td>Strawberry Family Pack</td><td>180</td><td id="bq_str7">0</td><td id="ba_str7">0</td></tr>
+      <tr id="b_man1" style="display:none"><td>Mango Cone</td><td>40</td><td id="bq_man1">0</td><td id="ba_man1">0</td></tr>
+      <tr id="b_man2" style="display:none"><td>Mango Cup</td><td>50</td><td id="bq_man2">0</td><td id="ba_man2">0</td></tr>
+      <tr id="b_man3" style="display:none"><td>Mango Sundae</td><td>90</td><td id="bq_man3">0</td><td id="ba_man3">0</td></tr>
+      <tr id="b_man4" style="display:none"><td>Mango Milkshake</td><td>90</td><td id="bq_man4">0</td><td id="ba_man4">0</td></tr>
+      <tr id="b_man5" style="display:none"><td>Mango Sandwich</td><td>70</td><td id="bq_man5">0</td><td id="ba_man5">0</td></tr>
+      <tr id="b_man6" style="display:none"><td>Mango Stick</td><td>30</td><td id="bq_man6">0</td><td id="ba_man6">0</td></tr>
+      <tr id="b_man7" style="display:none"><td>Mango Family Pack</td><td>150</td><td id="bq_man7">0</td><td id="ba_man7">0</td></tr>
+      <tr><td colspan="3"><b>Total</b></td><td><b id="total">0</b></td></tr>
+    </table>
+    <div class="buttons">
+      <button class="back" onclick="showPage('home')">Back</button>
+      <button onclick="confirmOrder()">Confirm Order</button>
+    </div>
+  </div>
+
+  <script>
+    // total amount of all items
+    var total = 0;
+
+    // + button
+    function plus(id, price) {
+      var qty = Number(document.getElementById("q_" + id).innerHTML);
+      qty = qty + 1;
+      total = total + price;
+
+      document.getElementById("q_" + id).innerHTML = qty;           // quantity on page
+      document.getElementById("bq_" + id).innerHTML = qty;          // quantity in bill
+      document.getElementById("ba_" + id).innerHTML = qty * price;  // amount in bill
+      document.getElementById("b_" + id).style.display = "table-row"; // show bill row
+    }
+
+    // - button
+    function minus(id, price) {
+      var qty = Number(document.getElementById("q_" + id).innerHTML);
+
+      if (qty > 0) {
+        qty = qty - 1;
+        total = total - price;
+
+        document.getElementById("q_" + id).innerHTML = qty;
+        document.getElementById("bq_" + id).innerHTML = qty;
+        document.getElementById("ba_" + id).innerHTML = qty * price;
+      }
+
+      if (qty == 0) {
+        document.getElementById("b_" + id).style.display = "none"; // hide bill row
+      }
+    }
+
+    // go to bill page
+    function showBill() {
+      if (total == 0) {
+        alert("Please select at least one item");
+      } else {
+        document.getElementById("total").innerHTML = total;
+        showPage("bill");
+      }
+    }
+
+    // confirm order
+    function confirmOrder() {
+      alert("Order confirmed. Thank you!");
+      location.reload();   // reload page to start again
+    }
+
+    // show one page, hide others
+    function showPage(name) {
+      document.getElementById("home").style.display = "none";
+      document.getElementById("van").style.display = "none";
+      document.getElementById("cho").style.display = "none";
+      document.getElementById("str").style.display = "none";
+      document.getElementById("man").style.display = "none";
+      document.getElementById("bill").style.display = "none";
+
+      document.getElementById(name).style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
